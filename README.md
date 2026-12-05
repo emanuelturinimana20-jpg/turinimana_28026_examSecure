@@ -33,7 +33,16 @@ The raw Phase 2 dataset is stored at:
 
 `data/raw/exam_data.csv`
 
-The dataset contains 1,044 records covering Mathematics and Portuguese subjects. Dataset notes and field limitations are documented in `data/raw/README.md`.
+The raw data file has 649 records covering the Portuguese course subset and 33 columns. The quality findings are documented in [data/dataset_card.md](data/dataset_card.md).
+
+## Phase II – Logical Data Design
+
+- [Normalization process](docs/design/normalization.md)
+- [Field mapping and logical data dictionary](docs/design/data_dictionary.md)
+- **Published logical ERD link:** `[Add the direct public/viewable draw.io or Lucidchart link]`
+- **Logical ERD file:** `[Add the editable ERD file to docs/design/]`
+
+The logical ERD must use Crow's Foot notation and logical data types such as String, Number, and Date.
 
 ## Repository Status
 
