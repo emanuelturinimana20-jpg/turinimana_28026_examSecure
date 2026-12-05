@@ -32,44 +32,41 @@ The source is the UCI Portuguese student-performance subset. It contains 649 row
 
 ## 3. Second Normal Form (2NF)
 
-**Rule Applied:** Remove partial dependencies in the one-row-per-observation structure.
+**Rule Applied:** Remove partial dependencies.
 
-**Changes Made:** After assigning `record_id` as the primary key, attributes are separated into groups that describe distinct facts about the same source record. The student-profile attributes, school-support attributes, academic performance, and lifestyle/health attributes are placed in separate tables. In this source, `record_id` is a row surrogate, not evidence of the same real person across multiple rows.
+**Changes Made:** In 1NF, the primary key is the single synthetic column `record_id`. Because a partial dependency can only occur when a primary key is composite (contains two or more columns), this table has no partial dependencies. Therefore, the 1NF structure automatically satisfies Second Normal Form. No table splits are required at this stage.
 
-**Sample Table: STUDENT_PROFILE**
+**Sample Data:** The table remains unchanged from 1NF.
 
-| record_id | school | sex | age | address | famsize | Pstatus |
-|---|---|---|---|---|---|---|
-| 1 | GP | F | 18 | U | GT3 | A |
-| 2 | GP | F | 17 | U | GT3 | T |
-| 3 | GP | F | 15 | U | LE3 | T |
-
-**Sample Table: FAMILY_BACKGROUND**
-
-| record_id | Medu | Fedu | Mjob | Fjob | reason | guardian |
-|---|---|---|---|---|---|---|
-| 1 | 4 | 4 | at_home | teacher | course | mother |
-| 2 | 1 | 1 | at_home | other | course | father |
-| 3 | 1 | 1 | at_home | other | other | mother |
-
-**Sample Table: ACADEMIC_PERFORMANCE**
-
-| record_id | studytime | failures | absences | G1 | G2 | G3 |
-|---|---|---|---|---|---|---|
-| 1 | 2 | 0 | 0 | 11 | 11 | 11 |
-| 2 | 2 | 0 | 9 | 11 | 11 | 11 |
-| 3 | 2 | 0 | 6 | 12 | 13 | 12 |
+| record_id | school | sex | age | address | famsize | Pstatus | Medu | Fedu | Mjob | Fjob | studytime | failures | absences | G1 | G2 | G3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | GP | F | 18 | U | GT3 | A | 4 | 4 | at_home | teacher | 2 | 0 | 0 | 11 | 11 | 11 |
+| 2 | GP | F | 17 | U | GT3 | T | 1 | 1 | at_home | other | 2 | 0 | 9 | 11 | 11 | 11 |
+| 3 | GP | F | 15 | U | LE3 | T | 1 | 1 | at_home | other | 2 | 0 | 6 | 12 | 13 | 12 |
 
 ## 4. Third Normal Form (3NF)
 
-**Rule Applied:** Remove transitive dependencies.
+**Rule Applied:** Remove transitive dependencies, where a non-key attribute depends on another non-key attribute rather than directly on the primary key.
 
-**Changes Made:** Multi-valued descriptors are grouped by the subject or fact they describe, and every non-key column depends directly on `record_id`. The raw categorical codes remain atomic. Separate lookup tables may be added in Phase 4 only if the source values are repeated and require controlled-domain reference lists.
+**Changes Made:**
 
-**Final Tables:**
+- The attribute `school` describes the institution, not the individual student. It is moved to a `SCHOOL` lookup table.
+- The attributes `address`, `famsize`, `Pstatus`, `Medu`, `Fedu`, `Mjob`, and `Fjob` describe the family household and are moved to a `HOUSEHOLD` table.
+- `G1`, `G2`, and `G3` represent academic results and are moved to a `RESULT` entity in the ExamSecure context.
+- The remaining core student and academic-monitoring attributes stay in `STUDENT`.
 
-- **STUDENT_PROFILE**: `record_id` (PK), `school`, `sex`, `age`, `address`, `famsize`, `Pstatus`.
-- **FAMILY_BACKGROUND**: `record_id` (PK/FK), `Medu`, `Fedu`, `Mjob`, `Fjob`, `reason`, `guardian`.
-- **STUDENT_CONTEXT**: `record_id` (PK/FK), `traveltime`, `studytime`, `failures`, `schoolsup`, `famsup`, `paid`, `activities`, `nursery`, `higher`, `internet`, `romantic`.
-- **ACADEMIC_PERFORMANCE**: `record_id` (PK/FK), `absences`, `G1`, `G2`, `G3`.
-- **WELLBEING_BEHAVIOR**: `record_id` (PK/FK), `famrel`, `freetime`, `goout`, `Dalc`, `Walc`, `health`.
+**Final 3NF Tables:**
+
+1. **SCHOOL:** `school_code` (PK), `school_name`
+2. **HOUSEHOLD:** `household_id` (PK), `address`, `famsize`, `Pstatus`, `Medu`, `Fedu`, `Mjob`, `Fjob`
+3. **STUDENT:** `record_id` (PK), `school_code` (FK -> SCHOOL), `household_id` (FK -> HOUSEHOLD), `sex`, `age`, `traveltime`, `studytime`, `failures`, `absences`
+4. **RESULT:** `result_id` (PK), `record_id` (FK -> STUDENT), `G1`, `G2`, `G3`
+
+## Mapping 3NF Tables to ExamSecure
+
+| 3NF Table from UCI Dataset | Maps to ExamSecure Table | Justification |
+|---|---|---|
+| SCHOOL | SCHOOL or EXAM_VENUE | Represents the physical institution or location associated with an examination. |
+| STUDENT | STUDENT | Stores the core student attributes used by ExamSecure. |
+| HOUSEHOLD | Dropped or merged | Family household details are not relevant to exam attendance, identity verification, or result tracking. |
+| RESULT | RESULT or EXAM_SESSION | Maps G1/G2/G3 academic scores to exam results and performance tracking; G1/G2/G3 must be treated as historical periods unless an exam-session table is added later. |
