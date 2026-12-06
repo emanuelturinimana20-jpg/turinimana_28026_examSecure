@@ -51,16 +51,9 @@ The logical ERD must use Crow's Foot notation and logical data types such as Str
 - **Group:** monday
 - **PDB:** `monday_28026_turinimana_exa_db`
 
-The numbered SQL scripts in `database/setup/` are intended to be run in order.
-Before running `01_create_pdb.sql`, replace its password placeholder with a
-private, strong password. The scripts use local Oracle data-file paths and may
-need adjustment on another installation.
-
-The `screenshots/` directory contains SQL Developer DBA-panel and query-output
-evidence. The local EM Express URL returned HTTP 501, so no successful EM
-Express screenshot is included. Each included evidence screenshot shows the
-project PDB in the connection tree or query output, along with the desktop
-date/time where visible.
+See the [Phase III database setup guide, including screenshots and query output](database/setup/README.md).
+The numbered scripts are in `database/setup/` and the screenshot evidence is
+in [`screenshots/`](screenshots/).
 
 ## Repository Status
 
