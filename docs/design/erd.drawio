@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="Copilot" version="24.7.17">
+  <diagram id="examsecure-phase4" name="ExamSecure Phase IV">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="school" value="SCHOOL&#xa;PK school_code VARCHAR2(2) NOT NULL&#xa;UQ school_name VARCHAR2(100) NOT NULL&#xa;CK school_code IN (GP, MS)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Courier New;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="370" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="household" value="HOUSEHOLD (record-level profile)&#xa;PK household_id NUMBER(10)&#xa;UQ source_stage_id NUMBER(10)&#xa;NN address_code CHAR(1), family_size_code VARCHAR2(3), parent_status CHAR(1)&#xa;NN mother_education NUMBER(1), father_education NUMBER(1)&#xa;NN mother_job VARCHAR2(15), father_job VARCHAR2(15)&#xa;CK source category/range constraints" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Courier New;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="510" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="student" value="STUDENT (one anonymized source record)&#xa;PK record_id NUMBER(10)&#xa;UQ source_stage_id NUMBER(10)&#xa;FK school_code -&gt; SCHOOL (NO ACTION)&#xa;FK household_id -&gt; HOUSEHOLD (SET NULL, nullable)&#xa;NN sex CHAR(1), age NUMBER(2), travel_time NUMBER(1)&#xa;NN study_time NUMBER(1), failures NUMBER(1), absences NUMBER(3)&#xa;CK sex, age, travel_time, study_time, failures, absences" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Courier New;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="630" y="70" width="510" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="result" value="RESULT (historical source grades)&#xa;PK result_id NUMBER(10)&#xa;UQ, FK record_id -&gt; STUDENT (ON DELETE CASCADE)&#xa;NN g1 NUMBER(2), g2 NUMBER(2), g3 NUMBER(2)&#xa;CK each grade BETWEEN 0 AND 20&#xa;NN recorded_at TIMESTAMP DEFAULT SYSTIMESTAMP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontFamily=Courier New;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="700" y="450" width="440" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="school_student" value="1 SCHOOL : 0..* STUDENT&#xa;Delete: NO ACTION" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeWidth=2;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="school" target="student">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="student_household" value="0..1 HOUSEHOLD : 0..* STUDENT&#xa;Delete: SET NULL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeWidth=2;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="household" target="student">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="student_result" value="1 STUDENT : 0..1 RESULT&#xa;Delete: CASCADE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeWidth=2;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="student" target="result">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -15,7 +15,8 @@ ExamSecure is a repository for developing a secure academic examination manageme
 - `docs/proposal/` - Project proposal documents
 - `docs/presentation/` - Presentation slides and related materials
 - `data/` - Raw and processed project datasets
-- `database/` - Database design and implementation files for future phases
+- `database/` - Oracle setup, DDL, DML, and database tests
+- `queries/` - Phase IV joins, summaries, subqueries, and view checks
 - `innovation/` - Innovative features and experimental work for future phases
 
 ## Phase I – Business Process Modeling
@@ -54,6 +55,17 @@ The logical ERD must use Crow's Foot notation and logical data types such as Str
 See the [Phase III database setup guide, including screenshots and query output](database/setup/README.md).
 The numbered scripts are in `database/setup/` and the screenshot evidence is
 in [`screenshots/`](screenshots/).
+
+## Phase IV - Tables, Data Loading and Validation
+
+The [Phase IV run guide](database/README.md) explains the script order, Oracle
+connection, staging import, validation, and evidence still to capture. The
+[updated data dictionary](docs/design/data_dictionary.md) documents the schema
+and referential rules; the [ERD diagram](docs/design/erd.png) and
+[editable draw.io source](docs/design/erd.drawio) are in `docs/design/`. The
+load uses the documented 649-row Portuguese subset and
+explicitly does not infer student identities or fabricate exam/attendance
+data.
 
 ## Repository Status
 
