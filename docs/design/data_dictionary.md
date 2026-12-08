@@ -1,4 +1,4 @@
-# ExamSecure Phase IV Data Dictionary
+# ExamSecure Database Data Dictionary
 
 **Student:** Turinimana Emanuel (ID 28026)
 **Group:** monday
@@ -225,3 +225,24 @@ source-row lineage. Raw columns intentionally remain nullable during import.
 | `step_name` | `VARCHAR2(100)` | No | `nn_load_audit_step_name` | Describes the cleaning or load operation. |
 | `rows_affected` | `NUMBER(10)` | No | `ck_load_audit_rows_affected` | Number of rows changed or inserted; cannot be negative. |
 | `recorded_at` | `TIMESTAMP` | No | Named NOT NULL, default `SYSTIMESTAMP` | Time the operation count was recorded. |
+
+## Phase V supporting configuration
+
+### EXAMSECURE_RULES
+
+**Purpose:** Stores policy values used by the Phase V PL/SQL package so grade
+and absence limits can be changed without editing and recompiling business
+logic. This is a configuration table, not a source-data entity.
+
+| Column | Oracle type | Null? | Constraint | Why / description |
+|---|---|---|---|---|
+| `rule_code` | `VARCHAR2(30)` | No | `pk_examsecure_rules` | Unique name for a setting such as `MAX_GRADE`. |
+| `numeric_value` | `NUMBER(8,2)` | No | `ck_examsecure_rules_value` | Configured numeric threshold or limit. |
+| `description` | `VARCHAR2(200)` | No | Named NOT NULL | Human-readable purpose of the setting. |
+| `created_at` | `TIMESTAMP` | No | Named NOT NULL, default `SYSTIMESTAMP` | Time the setting row was created. |
+
+The initial values are `MIN_GRADE = 0`, `MAX_GRADE = 20`,
+`PASS_GRADE = 10`, and `MAX_ABSENCES = 93`, based on the range represented
+by the Phase IV source and the configured pass-band assumption. If the
+institution adopts a different grading policy, update the configuration
+values after reviewing the dependent Phase IV check constraints.

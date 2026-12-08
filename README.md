@@ -67,6 +67,13 @@ load uses the documented 649-row Portuguese subset and
 explicitly does not infer student identities or fabricate exam/attendance
 data.
 
+## Phase V - PL/SQL Development
+
+The [Phase V PL/SQL guide](plsql/README.md) records the assignment design
+answers, execution order, and test approach. Package logic and callable
+procedures/functions are in `plsql/`; the four documented analytic queries
+are in `plsql/analytics/`, with tests in `tests/phase5/`.
+
 ## Repository Status
 
 The repository is organized for phased development. Future work will expand the database schema, examination management features, analytics, and security controls.
