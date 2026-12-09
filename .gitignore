@@ -1,0 +1,10 @@
+# Local Python and Streamlit files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+
+# Local connection credentials
+.env
+.env.*
+!.env.example
