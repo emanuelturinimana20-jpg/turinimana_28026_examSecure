@@ -74,6 +74,18 @@ answers, execution order, and test approach. Package logic and callable
 procedures/functions are in `plsql/`; the four documented analytic queries
 are in `plsql/analytics/`, with tests in `tests/phase5/`.
 
+## Phase VI - Advanced Programming and Auditing
+
+The [Phase VI report](docs/phase6_report.pdf), its
+[editable source](docs/phase6_report.md), and the
+[trace/TKPROF guide](trace/README.md) document the date policy, auditing,
+security and performance evidence. Guard functions and triggers are in
+`plsql/triggers/`; role setup is in `plsql/security/`; policy tests are in
+`tests/phase6/`; and audit queries are in `queries/phase6_audit_log.sql`.
+The report includes the available SQL Developer screenshots and TKPROF
+outputs; check its evidence checklist for the one remaining audit-detail
+capture gap before final submission.
+
 ## Repository Status
 
 The repository is organized for phased development. Future work will expand the database schema, examination management features, analytics, and security controls.

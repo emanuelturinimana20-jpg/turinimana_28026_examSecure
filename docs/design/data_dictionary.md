@@ -128,6 +128,43 @@ triplet for each student source record.
 | `g3` | `NUMBER(2)` | No | `ck_result_g3` | Final source grade, 0-20. |
 | `recorded_at` | `TIMESTAMP` | No | `nn_result_recorded_at`, default `SYSTIMESTAMP` | Database load/record timestamp; explicitly not an exam date. |
 
+## Phase VI security and audit tables
+
+### HOLIDAYS
+
+**Purpose:** Date-only public-holiday calendar used by the Phase VI DML guard.
+Each exact holiday date remains active across calendar-month and year
+boundaries; records may be entered while preparing the upcoming month.
+
+| Column | Oracle type | Null? | Constraint | Why / description |
+|---|---|---|---|---|
+| `holiday_date` | `DATE` | No | `pk_holidays`, `ck_holidays_midnight` | Public holiday date, stored at midnight so exact-date matching is stable. |
+| `holiday_name` | `VARCHAR2(100)` | No | `nn_holidays_name` | Human-readable holiday label. |
+| `created_by` | `VARCHAR2(128)` | No | `nn_holidays_created_by` | Database user that added the calendar entry. |
+| `created_at` | `TIMESTAMP WITH TIME ZONE` | No | `nn_holidays_created_at` | Timestamp for when the holiday was entered. |
+
+### EXAMSECURE_AUDIT_LOG
+
+**Purpose:** Autonomous audit records of the schedule-policy decision for DML
+attempts on `SCHOOL`, `HOUSEHOLD`, `STUDENT`, and `RESULT`. A denied record is
+committed before the trigger raises its error, so rollback of the business
+transaction does not erase the denial. Oracle privilege rejections that happen
+before a table trigger starts require database auditing and are not represented
+as trigger-generated rows here.
+
+| Column | Oracle type | Null? | Constraint | Why / description |
+|---|---|---|---|---|
+| `audit_id` | `NUMBER(12)` | No | `pk_examsecure_audit_log`, sequence default | Generated audit-record key. |
+| `database_user` | `VARCHAR2(128)` | No | `nn_examsecure_audit_user` | Login whose statement reached the table trigger. |
+| `event_time` | `TIMESTAMP WITH TIME ZONE` | No | `nn_examsecure_audit_time` | Timestamp of the schedule-policy decision. |
+| `table_name` | `VARCHAR2(128)` | No | `nn_examsecure_audit_table` | Protected table named by the trigger. |
+| `operation` | `VARCHAR2(6)` | No | `ck_examsecure_audit_operation` | INSERT, UPDATE, or DELETE. |
+| `result` | `VARCHAR2(7)` | No | `ck_examsecure_audit_result` | ALLOWED or DENIED by the date policy. |
+| `rows_seen` | `NUMBER(10)` | Yes | `ck_examsecure_audit_rows` | Row events counted by the RESULT compound trigger after a successful statement. |
+| `details` | `VARCHAR2(1000)` | Yes | — | Explanation of the policy decision. |
+| `client_identifier` | `VARCHAR2(64)` | Yes | — | Optional Oracle client identifier when supplied. |
+| `session_id` | `VARCHAR2(64)` | Yes | — | Oracle session identifier for investigation. |
+
 ## Referential-action decisions
 
 | Foreign key | Child | Parent | Rule | What happens when parent changes | When/why |

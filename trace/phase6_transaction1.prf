@@ -1,0 +1,92 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Wed Dec 9 14:44:33 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\app\hp\product\26ai\diag\rdbms\free\free\trace\free_ora_3984_EXAMSECURE_T1.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Sort options: prscnt  execnt  fchcnt  exeela  fchela
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: gsc1c49s2u66s Plan Hash: 576127875
+
+SELECT COUNT(*)
+FROM
+ TURINIMANA_ADMIN.RESULT WHERE RECORD_ID = ( SELECT MIN(RECORD_ID) FROM
+  TURINIMANA_ADMIN.STUDENT )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          2          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          4          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=4 pr=0 pw=0 time=1169 us starts=1 direct read=0 direct write=0)
+         1          1          1   INDEX UNIQUE SCAN UQ_RESULT_RECORD_ID (cr=4 pr=0 pw=0 time=1149 us starts=1 direct read=0 direct write=0 cost=1 size=4 card=1)(object id 73105)
+         1          1          1    SORT AGGREGATE (cr=2 pr=0 pw=0 time=988 us starts=1 direct read=0 direct write=0)
+         1          1          1     INDEX FULL SCAN (MIN/MAX) PK_STUDENT (cr=2 pr=0 pw=0 time=868 us starts=1 direct read=0 direct write=0 cost=2 size=4 card=1)(object id 73102)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          2          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          4          0           1
+
+Misses in library cache during parse: 0
+
+    1  user  SQL statements in session.
+    0  internal SQL statements in session.
+    1  SQL statements in session.
+********************************************************************************
+Trace file: C:\app\hp\product\26ai\diag\rdbms\free\free\trace\free_ora_3984_EXAMSECURE_T1.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prscnt  execnt  fchcnt  exeela  fchela
+       1  session in tracefile.
+       1  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       1  SQL statements in trace file.
+       1  unique SQL statements in trace file.
+      50  lines in trace file.
+       0  elapsed seconds in trace file.

@@ -1,0 +1,103 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Wed Dec 9 14:44:33 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\app\hp\product\26ai\diag\rdbms\free\free\trace\free_ora_3984_EXAMSECURE_T2.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Sort options: prscnt  execnt  fchcnt  exeela  fchela
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 0g8f0rh415ar8 Plan Hash: 171828880
+
+SELECT S.SCHOOL_CODE, COUNT(*) AS STUDENT_COUNT, ROUND(AVG(R.G3), 2) AS
+  AVERAGE_GRADE
+FROM
+ TURINIMANA_ADMIN.STUDENT S JOIN TURINIMANA_ADMIN.RESULT R ON R.RECORD_ID =
+  S.RECORD_ID GROUP BY S.SCHOOL_CODE ORDER BY S.SCHOOL_CODE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        3      0.01       0.01          0         12          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.02       0.02          0         12          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         2          2          2  SORT GROUP BY (cr=12 pr=0 pw=0 time=19293 us starts=1 direct read=0 direct write=0 cost=7 size=28 card=2)
+       649        649        649   HASH JOIN  (cr=12 pr=0 pw=0 time=16893 us starts=1 direct read=0 direct write=0 cost=6 size=9086 card=649)
+       649        649        649    TABLE ACCESS FULL STUDENT (cr=6 pr=0 pw=0 time=2706 us starts=1 direct read=0 direct write=0 cost=3 size=4543 card=649)
+       649        649        649    TABLE ACCESS FULL RESULT (cr=6 pr=0 pw=0 time=979 us starts=1 direct read=0 direct write=0 cost=3 size=4543 card=649)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate UGA memory from OS                     7        0.00          0.00
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        3      0.01       0.01          0         12          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.02       0.02          0         12          0           2
+
+Misses in library cache during parse: 0
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  Allocate UGA memory from OS                     7        0.00          0.00
+
+    1  user  SQL statements in session.
+    0  internal SQL statements in session.
+    1  SQL statements in session.
+********************************************************************************
+Trace file: C:\app\hp\product\26ai\diag\rdbms\free\free\trace\free_ora_3984_EXAMSECURE_T2.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prscnt  execnt  fchcnt  exeela  fchela
+       1  session in tracefile.
+       1  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       1  SQL statements in trace file.
+       1  unique SQL statements in trace file.
+      57  lines in trace file.
+       0  elapsed seconds in trace file.
